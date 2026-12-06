@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Florent Foucart Bayard — Formateur Numérique/IA, Soft Skills & Médiateur Numérique</title>
+  
+  <!-- Police Nunito Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300..900;1,6..12,400..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2f6f86;
+      --primary-dark: #1f4f61;
+      --primary-light: #4a90a8;
+      --accent: #a61c43;
+      --text-dark: #1e293b;
+      --text-muted: #475569;
+      --glass-bg: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.96);
+      --shadow: 0 10px 30px rgba(47, 111, 134, 0.08);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-dark);
+      line-height: 1.65;
+      min-height: 100vh;
+      background-color: #f7f6f2;
+      background-image: 
+        radial-gradient(circle at 14% 16%, rgba(216, 230, 223, 0.78) 0%, transparent 48%),
+        radial-gradient(circle at 86% 20%, rgba(224, 238, 242, 0.78) 0%, transparent 50%),
+        radial-gradient(circle at 50% 88%, rgba(244, 232, 228, 0.68) 0%, transparent 52%),
+        linear-gradient(135deg, #f8f7f3 0%, #eef3f0 50%, #f5f2ed 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.22;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.35'/%3E%3C/svg%3E");
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(47, 111, 134, 0.12);
+    }
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+    .logo-link {
+      display: inline-flex;
+      align-items: center;
+      background: #ffffff;
+      padding: 0.25rem 0.65rem;
+      border-radius: 10px;
+      border: 1px solid rgba(47, 111, 134, 0.16);
+      box-shadow: 0 2px 8px rgba(47, 111, 134, 0.06);
+    }
+    .logo-img {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--primary-dark);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: var(--primary);
+    }
+    .nav-actions {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.58rem 1.15rem;
+      border-radius: 999px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(47, 111, 134, 0.24);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--primary-dark);
+      border: 1.5px solid rgba(47, 111, 134, 0.25);
+    }
+    .btn-outline:hover {
+      background: #ffffff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    main {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 2.4rem 1.5rem 4rem;
+    }
+    .hero {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 2.5rem 2.2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 3rem;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.4rem;
+    }
+    .avatar-wrapper {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 8px 22px rgba(47, 111, 134, 0.16);
+      flex-shrink: 0;
+    }
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #ffffff;
+    }
+    .hero-titles {
+      flex: 1;
+      min-width: 260px;
+    }
+    .badge-dispo {
+      display: inline-block;
+      background: rgba(47, 111, 134, 0.12);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.3vw, 2.45rem);
+      font-weight: 800;
+      line-height: 1.18;
+      color: var(--text-dark);
+      margin-bottom: 0.35rem;
+    }
+    .hero-location {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .hero p.lead {
+      font-size: 1.06rem;
+      color: var(--text-muted);
+      max-width: 880px;
+      margin-bottom: 0.75rem;
+    }
+    .hero p.slogan {
+      font-weight: 800;
+      color: var(--primary);
+      font-style: italic;
+      margin-bottom: 1.4rem;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.7rem;
+    }
+    .tag {
+      background: #ffffff;
+      border: 1px solid rgba(47, 111, 134, 0.22);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 10px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    section {
+      margin-bottom: 3.2rem;
+    }
+    .section-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+    h2 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 1.4rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+      gap: 1.3rem;
+    }
+    .card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 1.6rem;
+      box-shadow: var(--shadow);
+    }
+    .card h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 0.75rem;
+    }
+    .card ul {
+      padding-left: 1.2rem;
+      color: var(--text-muted);
+    }
+    .card ul li {
+      margin-bottom: 0.4rem;
+    }
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .exp-meta {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .exp-org {
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+    .exp-org a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .exp-org a:hover {
+      text-decoration: underline;
+    }
+    .exp-highlight {
+      margin-top: 0.7rem;
+      padding: 0.6rem 0.9rem;
+      background: rgba(255, 255, 255, 0.88);
+      border-left: 3.5px solid var(--primary);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .exp-highlight + .exp-highlight {
+      margin-top: 0.45rem;
+    }
+    .tarifs-box {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(47, 111, 134, 0.28);
+      border-radius: 22px;
+      padding: 2rem 2.2rem;
+      box-shadow: var(--shadow);
+    }
+    .tarifs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.3rem;
+    }
+    .tarif-item {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(47, 111, 134, 0.16);
+      border-radius: 16px;
+      padding: 1.3rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .tarif-item h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 0.35rem;
+    }
+    .tarif-item p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+    .contact-box {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 2.2rem;
+      box-shadow: var(--shadow);
+    }
+    .contact-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+    }
+    .contact-logo {
+      height: 46px;
+      width: auto;
+      background: #ffffff;
+      padding: 0.3rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid rgba(47, 111, 134, 0.16);
+    }
+    .contact-details {
+      margin-top: 0.8rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+    }
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.4rem;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    footer a {
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="brand-group">
+        <a href="https://www.behefef.fr/" target="_blank" rel="noopener" class="logo-link" title="Behefef — Votre soutien connecté">
+          <img src="logo-behefef.jpg" alt="Logo Behefef — Votre soutien connecté" class="logo-img">
+        </a>
+        <a href="#" class="brand">Florent FOUCART BAYARD</a>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#competences">Compétences</a></li>
+          <li><a href="#experiences">Expériences</a></li>
+          <li><a href="#benevolat">Bénévolat FLE</a></li>
+          <li><a href="#cursus">Cursus</a></li>
+          <li><a href="#tarifs">Tarifs & Devis</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://www.behefef.fr/" target="_blank" rel="noopener" class="btn btn-outline">🌐 Site BEHEFEF</a>
+        <a href="https://linktr.ee/behefef.contact.pro" target="_blank" rel="noopener" class="btn btn-outline">🔗 Linktree</a>
+        <a href="#contact" class="btn btn-primary">Me contacter</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-top">
+        <div class="avatar-wrapper">
+          <img src="photo-profil.jpg" alt="Photo de profil de Florent Foucart Bayard" class="avatar-img">
+        </div>
+        <div class="hero-titles">
+          <span class="badge-dispo">Disponible — CDD, Vacations & Prestation indépendante B2B (BEHEFEF)</span>
+          <h1>Formateur Numérique/IA, Soft Skills & Médiateur Numérique</h1>
+          <div class="hero-location">📍 Rue des Pierres Taillées, 59300 Valenciennes • Interventions Présentiel, Hybride & Distance</div>
+        </div>
+      </div>
+      <p class="lead">
+        Passionné par la transmission et l'accompagnement, je conçois et anime des parcours pédagogiques actifs et inclusifs pour rendre les savoirs accessibles à tous. Disponible en CDD/vacations ou en prestation indépendante (sous-traitance B2B), j'interviens auprès des organismes de formation, des entreprises (transition digitale) et des collectivités sur des modules variés : inclusion numérique, IA, Soft Skills, ateliers TRE, RAN et culture générale.
+      </p>
+      <p class="slogan">« Cultiver vos compétences et votre potentiel ! »</p>
+      <div class="tags">
+        <span class="tag">Inclusion Numérique & Digitale</span>
+        <span class="tag">IA Générative</span>
+        <span class="tag">Ludopédagogie & Escape Games</span>
+        <span class="tag">Soft Skills & Ateliers TRE</span>
+        <span class="tag">RAN & Culture Générale</span>
+        <span class="tag">FOAD / E-learning</span>
+      </div>
+      <div class="hero-cta">
+        <a href="https://www.behefef.fr/" target="_blank" rel="noopener" class="btn btn-primary">🌐 Site officiel BEHEFEF</a>
+        <a href="https://linktr.ee/behefef.contact.pro" target="_blank" rel="noopener" class="btn btn-outline">🔗 Linktree Pro</a>
+        <a href="https://www.linkedin.com/in/florentfoucartbayard" target="_blank" rel="noopener" class="btn btn-outline">💼 LinkedIn</a>
+        <a href="https://drive.google.com/file/d/17rGx4qDLrqKol2nJYVCG0EanDsrZrguC/view?usp=drivesdk" target="_blank" rel="noopener" class="btn btn-outline">🪪 Carte de visite (PDF)</a>
+        <a href="CV%20PRO.pdf" target="_blank" rel="noopener" class="btn btn-outline">⬇ Télécharger le CV (PDF)</a>
+      </div>
+    </section>
+    <section id="competences">
+      <div class="section-kicker">Savoir-faire</div>
+      <h2>Compétences & Domaines d'intervention</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>🎯 Ingénierie de Formation & Pédagogie</h3>
+          <ul>
+            <li>Analyse des besoins et des demandes (cahier des charges)</li>
+            <li>Ingénierie de formation & évaluations (conception)</li>
+            <li>Réalisation de contenus didactiques</li>
+            <li>Tutorat à distance (e-learning / FOAD)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🎲 Animation & Ludopédagogie</h3>
+          <ul>
+            <li>Animation de groupes multi-publics</li>
+            <li>Méthodes pédagogiques actives</li>
+            <li>Ludopédagogie & conception d'ateliers ludiques (Escape Game, RPG)</li>
+            <li>Outils bureautiques & création visuelle (Canva / Genially)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>💻 Médiation Numérique & Inclusion Digitale</h3>
+          <ul>
+            <li>Sensibilisation et usages de l'IA générative (IAG)</li>
+            <li>Cybersécurité & hygiène numérique</li>
+            <li>Accompagnement aux démarches en ligne via FranceConnect</li>
+            <li>Assistance informatique & Helpdesk</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🤝 Accompagnement & Soft Skills</h3>
+          <ul>
+            <li>Ateliers TRE (rédaction CV & lettre de motivation)</li>
+            <li>Accompagnement des publics & rédaction de synthèses</li>
+            <li>Accompagnement individualisé de publics neuroatypiques</li>
+            <li>Communication & gestion de conflits</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="experiences">
+      <div class="section-kicker">Parcours</div>
+      <h2>Expériences professionnelles</h2>
+      <div class="timeline">
+        <div class="card">
+          <div class="exp-meta">Octobre 2026 • Valenciennes</div>
+          <h3>Médiateur Numérique (Animation jeunesse)</h3>
+          <div class="exp-org">Centre Socio-Culturel Georges Dehove (ACSRV), Valenciennes</div>
+          <p>Collaboration avec l'équipe du service jeunesse dans le cadre d'un atelier « Atout click » sur la sensibilisation et l'usage de l'IA générative (IAG) auprès d'un public junior (12 jeunes de 10 à 14 ans).</p>
+          <div class="exp-highlight">🔐 Escape Game : Mission IA / Labo Numérique de Chasse-Royale</div>
+        </div>
+        <div class="card">
+          <div class="exp-meta">Depuis Janvier 2026 • Valenciennes</div>
+          <h3>Formateur en inclusion numérique & Médiateur Numérique (Freelance)</h3>
+          <div class="exp-org">BEHEFEF (Votre Soutien Connecté), Valenciennes — <a href="https://www.behefef.fr/" target="_blank" rel="noopener">www.behefef.fr</a></div>
+          <p>Services en qualité de prestataire (sous-traitant) auprès des organismes de formation (OF), entreprises et collectivités pour des certifications, dispositifs en inclusion numérique et de médiation numérique.</p>
+        </div>
+        <div class="card">
+          <div class="exp-meta">Septembre à Octobre 2025 • Lille</div>
+          <h3>Stage pratique FPA — Certification TAI</h3>
+          <div class="exp-org">SJT, Lille</div>
+          <p>Révision et préparation au passage des examens à la certification pour un public TP Technicien d'Assistance en Informatique (RNCP 4), avec un bi-atelier (Module Helpdesk et TRE). Accompagnement d'une apprenante neuroatypique.</p>
+          <div class="exp-highlight">⚙️ Dispositif Post'Pro Tech'</div>
+        </div>
+        <div class="card">
+          <div class="exp-meta">Juin à Juillet 2025 • Lille</div>
+          <h3>Stage pratique FPA — Dispositif O2R</h3>
+          <div class="exp-org">AFEC, Lille</div>
+          <p>Atelier ludopédagogique dans le cadre de cours de Remise à Niveau (RAN) et d'éducation financière, destiné à un public ASE sous engagement EVA (16 à 21 ans).</p>
+          <div class="exp-highlight">⚔️ Jeu de rôle augmenté style RPG : « La fabrique des héros »</div>
+        </div>
+        <div class="card">
+          <div class="exp-meta">Mai à Juin 2022 • Petite-Forêt</div>
+          <h3>Stage pratique Médiateur Numérique</h3>
+          <div class="exp-org">Espace Emploi Numérique, Mairie de Petite-Forêt</div>
+          <p>Atelier « Atout'Age » sur la cybersécurité & hygiène numérique (public seniors). Aide rédactionnelle CV et lettre de motivation pour tout public, ainsi que démarches en ligne via FranceConnect.</p>
+        </div>
+      </div>
+    </section>
+    <section id="benevolat">
+      <div class="section-kicker">Engagement associatif</div>
+      <h2>Expériences extra-professionnelles</h2>
+      <div class="timeline">
+        <div class="card">
+          <div class="exp-meta">Janvier 2025 à Novembre 2026 • Valenciennes</div>
+          <h3>Formateur Bénévole FLE / Français Langue Étrangère en structures associatives</h3>
+          <div class="exp-org">Secours Catholique & Apprendre Ensemble 59 (Valenciennes)</div>
+          <p>Cours et co-animation avec les équipes bénévoles auprès des publics allophones (demandeurs d'asile ou en cours d'acquisition de la nationalité française).</p>
+          <div class="exp-highlight">📱 Expérimentation FOAD asynchrone FLE avec 4 apprenants anglophones intégrant, dans le cadre de leurs apprentissages du français et avec un suivi de progression pédagogique (vers un niveau A1/A2), l'utilisation médiatrice de la langue anglaise avec une approche en micro-learning.</div>
+          <div class="exp-highlight">📄 Ateliers TRE hebdomadaires pour un public A2/B1 dans le cadre de FOS (Français Orienté Spécifique) et aide rédactionnelle pour CV/LM (public A1).</div>
+        </div>
+      </div>
+    </section>
+    <section id="cursus">
+      <div class="section-kicker">Diplômes & Qualifications</div>
+      <h2>Cursus</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="exp-meta">Juillet 2026</div>
+          <h3>TP Formateur Professionnel d'Adultes — FPA (Bac +2)</h3>
+          <div class="exp-org">AFPA Roubaix</div>
+        </div>
+        <div class="card">
+          <div class="exp-meta">Octobre 2024</div>
+          <h3>TP Technicien d'Assistance en Informatique (Bac Pro)</h3>
+          <div class="exp-org">SJT Lille</div>
+        </div>
+        <div class="card">
+          <div class="exp-meta">Novembre 2023</div>
+          <h3>TP Installateur Dépanneur Informatique (CAP/BEP)</h3>
+          <div class="exp-org">ADAPECO Roubaix</div>
+        </div>
+        <div class="card">
+          <div class="exp-meta">Avril à Juin 2022</div>
+          <h3>Module de spécialisation Médiateur Numérique (Qualification)</h3>
+          <div class="exp-org">Simplon.co Valenciennes</div>
+        </div>
+        <div class="card">
+          <div class="exp-meta">Février 2011 à Juin 2014</div>
+          <h3>DAEU A (Littéraire)</h3>
+          <div class="exp-org">Université Polytechnique Hauts-de-France</div>
+        </div>
+      </div>
+    </section>
+    <section id="tarifs">
+      <div class="tarifs-box">
+        <div class="section-kicker">Prestations B2B & Structures</div>
+        <h2>Tarifs & Devis selon votre besoin</h2>
+        <p>Clair et sans surprise : consultez directement les modalités tarifaires adaptées à votre organisme ou structure, pour des interventions sur site, hybrides ou à distance.</p>
+        <div class="tarifs-grid">
+          <div class="tarif-item">
+            <div>
+              <h3>🎓 Interventions FPA (OF & Entreprises)</h3>
+              <p>Sous-traitance de formation, parcours certifiants, ateliers TRE, RAN, Soft Skills et acculturation IA.</p>
+            </div>
+            <div>
+              <a href="https://www.behefef.fr/fpa-interventions-en-of-entreprises/tarfis-devis" target="_blank" rel="noopener" class="btn btn-primary">
+                Consulter les tarifs FPA
+              </a>
+            </div>
+          </div>
+          <div class="tarif-item">
+            <div>
+              <h3>💻 Médiation Numérique (Structures)</h3>
+              <p>Ateliers collectifs, inclusion numérique, ludopédagogie, cybersécurité et accompagnement tous publics.</p>
+            </div>
+            <div>
+              <a href="https://www.behefef.fr/m%C3%A9diation-num%C3%A9rique-interventions-en-structures/tarifs-devis" target="_blank" rel="noopener" class="btn btn-outline">
+                Consulter les tarifs Médiation Numérique
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="contact">
+      <div class="contact-box">
+        <div class="contact-header">
+          <div>
+            <div class="section-kicker">Coordonnées & Réseaux</div>
+            <h2 style="margin-bottom: 0;">Travaillons ensemble</h2>
+          </div>
+          <a href="https://www.behefef.fr/" target="_blank" rel="noopener">
+            <img src="logo-behefef.jpg" alt="Logo Behefef" class="contact-logo">
+          </a>
+        </div>
+        <p>Disponible en CDD, vacations ou sous-traitance B2B pour vos modules de formation et ateliers de médiation numérique. <strong>Recommandations et bilans professionnels disponibles sur demande (OF, Tiers-Lieu et FLE).</strong></p>
+        <div class="contact-details">📍 Rue des Pierres Taillées, 59300 Valenciennes</div>
+        
+        <div class="contact-links">
+          <a href="tel:0762853165" class="btn btn-primary">📞 07.62.85.31.65</a>
+          <a href="mailto:behefef.contact.pro@gmail.com" class="btn btn-outline">✉️ behefef.contact.pro@gmail.com</a>
+          <a href="https://linktr.ee/behefef.contact.pro" target="_blank" rel="noopener" class="btn btn-outline">🔗 Linktree (behefef.contact.pro)</a>
+          <a href="https://www.linkedin.com/in/florentfoucartbayard" target="_blank" rel="noopener" class="btn btn-outline">💼 LinkedIn</a>
+          <a href="https://www.behefef.fr/" target="_blank" rel="noopener" class="btn btn-outline">🌐 Site BEHEFEF</a>
+          <a href="https://drive.google.com/file/d/17rGx4qDLrqKol2nJYVCG0EanDsrZrguC/view?usp=drivesdk" target="_blank" rel="noopener" class="btn btn-outline">🪪 Carte de visite Pro</a>
+          <a href="CV%20PRO.pdf" target="_blank" rel="noopener" class="btn btn-outline">⬇ Télécharger le CV (PDF)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    © 2026 Florent Foucart Bayard — <a href="https://www.behefef.fr/" target="_blank" rel="noopener">BEHEFEF (Votre Soutien Connecté)</a> • Valenciennes. Tous droits réservés.
+  </footer>
+</body>
+</html>
+```[cite: 9]
+
+### Ce que tu dois faire pour enregistrer dans le Bloc-notes
+
+<Steps>
+  <Step subtitle="Dans le Bloc-notes (Notepad)" title="Coller le code et vérifier les noms de fichiers">
+    Sélectionne tout le code ci-dessus, colle-le dans un Bloc-notes vide, puis vérifie que `logo-behefef.jpg` (et `photo-profil.jpg` si tu en mets une, ou supprime la ligne `<img src="photo-profil.jpg" ...>`) et le nom du PDF correspondent bien aux fichiers de ton dossier.
+    *Verification:* La première ligne affichée est bien `<!DOCTYPE html>` et il n'y a pas de texte hors du code.
+  </Step>
+  <Step subtitle="Fichier"> Enregistrer sous..." title="Enregistrer en index.html au format UTF-8">
+    Clique sur **Fichier** puis **Enregistrer sous...**, ouvre ton dossier local du site, choisis **Tous les fichiers (*.*)** dans *Type*, tape `index.html` dans *Nom du fichier*, vérifie que *Encodage* est sur **UTF-8**, puis clique sur **Enregistrer**.
+    *Verification:* Dans l'Explorateur de fichiers, ton fichier s'appelle `index.html` avec l'icône de ton navigateur (et non `index.html.txt`).
+  </Step>
+  <Step subtitle="Aperçu local" title="Ouvrir index.html dans le navigateur">
+    Double-clique sur `index.html` pour l'ouvrir dans ton navigateur avant de l'envoyer sur GitHub.
+    *Verification:* La page s'affiche avec le logo `logo-behefef.jpg` visible ; si une image ne s'affiche pas, vérifie que le fichier image est dans le même dossier et a exactement le même nom.
+  </Step>
+  <Step subtitle="Sur [github.com/behefefpro/cv](https://github.com/behefefpro/cv)" title="Déposer sur GitHub Pages">
+    Va dans ton dépôt `cv` sur GitHub, clique sur **Add file** puis **Upload files**, glisse ton `index.html` (et `logo-behefef.jpg` / `cv.pdf` si besoin), clique sur **Commit changes**, puis attends 1 à 2 minutes et recharge `[https://behefefpro.github.io/cv/](https://behefefpro.github.io/cv/)` avec `Ctrl + F5`.
+    *Verification:* La nouvelle version de ton site apparaît en ligne avec les textes et images à jour.
+  </Step>
+</Steps>
+
+<ElicitationsGroup message="Tu veux ajuster un point avant d'enregistrer ?">
+  <Elicitation label="Corriger le lien CV" query="Dans ce code, le lien du CV est CV%20PRO.pdf. Comment le mettre en cv.pdf ?"/>
+  <Elicitation label="Photo de profil absente" query="Je n'ai pas de photo-profil.jpg dans mon dossier. Que faire pour éviter une image cassée ?"/>
+  <Elicitation label="Fichier .txt créé" query="Mon fichier s'est enregistré en index.html.txt. Comment corriger le nom ?"/>
+</ElicitationsGroup>
