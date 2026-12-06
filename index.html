@@ -661,31 +661,3 @@
   </footer>
 </body>
 </html>
-```[cite: 9]
-
-### Ce que tu dois faire pour enregistrer dans le Bloc-notes
-
-<Steps>
-  <Step subtitle="Dans le Bloc-notes (Notepad)" title="Coller le code et vérifier les noms de fichiers">
-    Sélectionne tout le code ci-dessus, colle-le dans un Bloc-notes vide, puis vérifie que `logo-behefef.jpg` (et `photo-profil.jpg` si tu en mets une, ou supprime la ligne `<img src="photo-profil.jpg" ...>`) et le nom du PDF correspondent bien aux fichiers de ton dossier.
-    *Verification:* La première ligne affichée est bien `<!DOCTYPE html>` et il n'y a pas de texte hors du code.
-  </Step>
-  <Step subtitle="Fichier"> Enregistrer sous..." title="Enregistrer en index.html au format UTF-8">
-    Clique sur **Fichier** puis **Enregistrer sous...**, ouvre ton dossier local du site, choisis **Tous les fichiers (*.*)** dans *Type*, tape `index.html` dans *Nom du fichier*, vérifie que *Encodage* est sur **UTF-8**, puis clique sur **Enregistrer**.
-    *Verification:* Dans l'Explorateur de fichiers, ton fichier s'appelle `index.html` avec l'icône de ton navigateur (et non `index.html.txt`).
-  </Step>
-  <Step subtitle="Aperçu local" title="Ouvrir index.html dans le navigateur">
-    Double-clique sur `index.html` pour l'ouvrir dans ton navigateur avant de l'envoyer sur GitHub.
-    *Verification:* La page s'affiche avec le logo `logo-behefef.jpg` visible ; si une image ne s'affiche pas, vérifie que le fichier image est dans le même dossier et a exactement le même nom.
-  </Step>
-  <Step subtitle="Sur [github.com/behefefpro/cv](https://github.com/behefefpro/cv)" title="Déposer sur GitHub Pages">
-    Va dans ton dépôt `cv` sur GitHub, clique sur **Add file** puis **Upload files**, glisse ton `index.html` (et `logo-behefef.jpg` / `cv.pdf` si besoin), clique sur **Commit changes**, puis attends 1 à 2 minutes et recharge `[https://behefefpro.github.io/cv/](https://behefefpro.github.io/cv/)` avec `Ctrl + F5`.
-    *Verification:* La nouvelle version de ton site apparaît en ligne avec les textes et images à jour.
-  </Step>
-</Steps>
-
-<ElicitationsGroup message="Tu veux ajuster un point avant d'enregistrer ?">
-  <Elicitation label="Corriger le lien CV" query="Dans ce code, le lien du CV est CV%20PRO.pdf. Comment le mettre en cv.pdf ?"/>
-  <Elicitation label="Photo de profil absente" query="Je n'ai pas de photo-profil.jpg dans mon dossier. Que faire pour éviter une image cassée ?"/>
-  <Elicitation label="Fichier .txt créé" query="Mon fichier s'est enregistré en index.html.txt. Comment corriger le nom ?"/>
-</ElicitationsGroup>
